@@ -288,6 +288,7 @@ function layLam(n,nv){return lam[n+'|'+nv]||''}
 function nguoi(id){return D.nv.filter(function(n){return n.id===id})[0]}
 function caBan(x){return D.ca.filter(function(c){return x.ca.indexOf(c.id)>=0})}
 function caLam(ma){return D.ca.filter(function(c){return ma.split('@')[0].split(',').indexOf(c.id)>=0})}
+function xepDuoc(){return D.toi.vt==='VH'}
 function suaDuoc(n){return n>=cong(D.homNay,-7)}
 function coViecCho(){return dangChot||dangThem||lamDang||Object.keys(cho).length+Object.keys(lamCho).length+Object.keys(viecCho).length+Object.keys(tichCho).length>0}
 /* Giờ của ca đọc từ cột Giờ, không có thì đọc từ tên ca, ví dụ "Ca 9h-18h". */
@@ -327,10 +328,10 @@ function tai(){
       var x=XEM;
       tuan=cong(t2(d.homNay),7);xem=t2(d.homNay);ngay=d.homNay;thang=ngay.slice(0,7);co=d.ca[0]?d.ca[0].id:NGHI;
       $('cho').hidden=true;      toi=nguoi(d.toi.id)?d.toi.id:d.nv[0].id;if(x==='tuan')kieu='tuan';ve();
-      if(x==='baoban')moMan('toi');if(d.toi.ql&&x==='xepca')moMan('xep');if(d.toi.ql&&x==='viec')moThem();
+      if(x==='baoban')moMan('toi');if(xepDuoc()&&x==='xepca')moMan('xep');if(d.toi.ql&&x==='viec')moThem();
       return;
     }
-    if(!d.toi.ql||!nguoi(toi))toi=nguoi(d.toi.id)?d.toi.id:d.nv[0].id;if(!d.toi.ql&&man==='xep')man='lich';
+    if(!d.toi.ql||!nguoi(toi))toi=nguoi(d.toi.id)?d.toi.id:d.nv[0].id;if(!xepDuoc()&&man==='xep')man='lich';
     var a=document.activeElement;if(a&&a.className==='lydo')return;
     ve();
   },function(){
@@ -344,7 +345,7 @@ function ve(){
   var s=$('ten');s.textContent='';
   D.nv.forEach(function(n){var o=el('option','',n.ten);o.value=n.id;s.appendChild(o)});
   s.value=toi;s.hidden=man!=='toi'||!D.toi.ql;$('tk').hidden=man!=='lich';$('tk').textContent=D.toi.ten;
-  qs('.chan .giua').classList.toggle('bon',D.toi.ql);qa('[data-v]').forEach(function(b){b.hidden=b.dataset.v==='nay'?D.toi.ql:(b.dataset.v==='xep'||b.dataset.v==='viec')&&!D.toi.ql});
+  qs('.chan .giua').classList.toggle('bon',D.toi.ql);qa('[data-v]').forEach(function(b){b.hidden=b.dataset.v==='nay'?xepDuoc():b.dataset.v==='xep'?!xepDuoc():b.dataset.v==='viec'&&!D.toi.ql});
   var chinh=man==='lich';
   $('hieu').style.display=chinh?'contents':'none';$('lui').hidden=chinh;
   qs('.ky').hidden=man==='tra';qs('.xem').hidden=!chinh;qs('.chan').hidden=!chinh;
@@ -486,7 +487,7 @@ function veTruc(n){
   }
   D.nv.forEach(function(p){
     var ma=layLam(n,p.id),cs=caLam(ma),x=lay(n,p.id),bs=caBan(x);
-    var r=nut('hang',null,function(){moCa(n,p)});r.disabled=!suaDuoc(n)||!D.toi.ql;r.appendChild(el('b','',p.ten));
+    var r=nut('hang',null,function(){moCa(n,p)});r.disabled=!suaDuoc(n)||!xepDuoc();r.appendChild(el('b','',p.ten));
     var c=el('span'),l=el('span','duong');c.appendChild(l);
     if(ma===NGHI)l.appendChild(el('span','nghi','Nghỉ'));
     else if(cs.length)l.appendChild(dat1(el('span',mauCa(cs),gonNhieu(cs)+(csCa(ma)?' · '+csCa(ma):'')),cs));
@@ -735,16 +736,16 @@ $('ftra').onsubmit=function(e){e.preventDefault();traHang()};
 /* Đổi kiểu tra khi đã có kết quả thì tra lại luôn mã đó. */
 qa('[data-l],[data-k]').forEach(function(b){b.onclick=function(){if(b.dataset.l)loaiTra=b.dataset.l;else kyTra=b.dataset.k;veKieuTra();if($('kqtra').firstChild&&$('otra').value.trim())traHang()}});
 
-/* ---- KPI Tam Cốc, chỉ quản lý vận hành ---- */
+/* ---- KPI Tam Cốc, quản lý vận hành và cửa hàng trưởng ---- */
 var kpi=null,kpiLuc=0;
 function trieu(x){return(Math.round(x/1e5)/10).toLocaleString('vi-VN')+'tr'}
 function veKpi(){
-  var h=$('kpi');h.hidden=D.toi.vt!=='VH';if(h.hidden)return;
+  var h=$('kpi');h.hidden=!D.toi.ql;if(h.hidden)return;
   if(Date.now()-kpiLuc>6e5){
     kpiLuc=Date.now();var ai=ma;
     goi('xemKpi',[],function(r){if(ai!==ma||!D)return;kpi=r;if(!r.ok)kpiLuc=Date.now()-54e4;veKpi()},function(e){if(ai!==ma||!D)return;kpiLuc=Date.now()-54e4;if(!kpi)kpi={ok:false,chu:[vi(e)+'.']};veKpi()});
   }
-  h.textContent='';var t=el('header','','Doanh thu Tam Cốc');h.appendChild(t);
+  h.textContent='';var t=el('header','','Doanh thu '+(D.toi.vt==='CH'&&kpi&&kpi.ok&&kpi.ds.length===1?'cơ sở mình':'Tam Cốc'));h.appendChild(t);
   if(!kpi||!kpi.ok)return h.appendChild(el('p','',kpi?kpi.chu[0]:'Đang lấy số…'));
   t.appendChild(el('small','','tới hết '+dm(kpi.ngay)));
   kpi.ds.forEach(function(x){
@@ -775,7 +776,7 @@ qa('[data-v]').forEach(function(b){b.onclick=function(){if(b.dataset.v==='viec')
 $('lui').onclick=function(){man='lich';ve();window.scrollTo(0,0);if(!coViecCho())tai()};
 $('ten').onchange=function(){toi=this.value;ve()};
 $('tk').onclick=function(){moTam(D.toi.ten,false,function(h){
-  h.appendChild(el('p','nhac',D.toi.ql?(D.toi.vt==='CH'?'Cửa hàng trưởng'+(tenCs(D.toi.cs)?' '+tenCs(D.toi.cs):''):'Quản lý vận hành')+': xếp ca, giao việc, sửa lịch bận của cả đội.':'Tài khoản nhân viên: báo bận, tích việc của mình.'));
+  h.appendChild(el('p','nhac',D.toi.vt==='VH'?'Quản lý vận hành: xếp ca, giao việc, sửa lịch bận của cả đội.':D.toi.ql?'Cửa hàng trưởng'+(tenCs(D.toi.cs)?' '+tenCs(D.toi.cs):'')+': giao việc, xem KPI cơ sở mình, sửa lịch bận của cả đội.':'Tài khoản nhân viên: báo bận, tích việc của mình.'));
   h.appendChild(nut('chonmot khongmau','Đăng xuất khỏi máy này',function(){hoiMa(false)}))})};
 /* Vuốt ngang trên lịch để sang tháng hoặc tuần khác. */
 var cx=null,cy;
