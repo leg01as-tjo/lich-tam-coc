@@ -13,7 +13,6 @@
 <meta name="apple-mobile-web-app-title" content="Lịch Tam Cốc">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
 <style>
 /* Màu lấy từ logo The Gate: cam nền, vàng mặt trời = ca sáng, xanh sóng = ca chiều, xanh biển = cả hai ca. */
@@ -98,6 +97,20 @@ h3{font-size:15px;margin:18px 2px 8px;font-weight:700;display:flex;justify-conte
 .themviec{width:100%;min-height:50px;border:0;border-top:1px solid var(--vien);background:none;color:var(--camdam);font-weight:600;text-align:left;padding:0 14px}
 .themviec:first-child{border:0}
 
+.trongviec{margin:0;padding:14px;color:var(--phu)}
+.nhom{padding:9px 14px;font-size:13px;font-weight:700;color:var(--bien);background:#f7f9f9;border-bottom:1px solid var(--vien)}
+.nhom+.viec{border:0}
+.mau .the+.the{margin-top:10px}
+.mau summary{display:flex;justify-content:space-between;align-items:center;min-height:52px;margin:18px 0 8px;padding:0 14px;border:1px solid var(--vien);border-radius:14px;background:var(--the);font-weight:700;cursor:pointer;list-style:none}
+.mau summary::-webkit-details-marker{display:none}
+.mau summary::before{content:"›";margin-right:10px;color:var(--phu);font-size:20px;line-height:1}
+.mau[open] summary::before{transform:rotate(90deg)}
+.mau summary small{margin-left:auto}
+.tk{margin-left:auto;max-width:50%;min-height:44px;padding:0 14px;border:0;border-radius:12px;background:rgba(255,255,255,.2);color:#fff;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vao{padding:18px;text-align:left;color:var(--chu)}.vao p{margin:6px 0 0;color:var(--phu)}
+#cho .vao button{display:block;margin:14px 0 0;width:100%;border:0;background:var(--chu);color:#fff}
+.chan.nv .giua{grid-template-columns:1fr 1fr}
+
 /* Tuần */
 .tn{width:100%;display:grid;grid-template-columns:46px minmax(0,1fr) 14px;gap:10px;border:0;border-top:1px solid var(--vien);background:none;text-align:left;padding:12px}
 .tn:first-child{border:0}
@@ -180,7 +193,7 @@ label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
 </head>
 <body>
 <div id="dau"><div class="giua">
-  <div class="hieu"><span id="hieu" style="display:contents"><svg class="logo" viewBox="400 320 1250 1080" aria-hidden="true"><path fill="#FAFCF8" d="M502,1383C493,1382 485,1379 477,1376C468,1373 460,1367 453,1361C414,1328 406,1273 432,1230C432,1230 489,1136 489,1136C489,1136 508,1104 508,1104C508,1104 687,806 687,806C687,806 750,701 750,701C750,701 938,390 938,390C957,355 993,333 1034,336C1067,338 1096,356 1113,384C1113,384 1216,555 1216,555C1216,555 1376,821 1376,821C1376,821 1539,1091 1539,1091C1539,1091 1621,1228 1621,1228C1633,1247 1640,1269 1638,1292C1635,1314 1628,1334 1612,1351C1596,1368 1572,1384 1548,1384C1548,1384 507,1384 507,1384C505,1383 504,1383 502,1383 Z M1042,598C1118,603 1179,661 1190,736C1190,736 1191,751 1191,751C1191,751 1205,752 1205,752C1231,754 1255,760 1279,771C1279,771 1236,699 1236,699C1236,699 1154,563 1154,563C1154,563 1069,421 1069,421C1061,406 1051,396 1034,393C1019,391 1003,397 993,409C993,409 744,822 744,822C765,833 786,838 808,841C808,841 820,842 820,842C842,842 864,840 887,835C853,772 865,696 914,646C947,612 994,594 1042,598 Z M960,811C960,811 1005,792 1005,792C1005,792 1022,785 1022,785C1022,785 1061,772 1061,772C1093,761 1126,754 1160,752C1161,746 1159,740 1158,734C1154,712 1144,692 1129,675C1125,670 1121,665 1116,661C1116,661 1102,650 1102,650C1102,650 1093,644 1093,644C1072,634 1048,626 1024,628C1024,628 1012,630 1012,630C978,633 942,656 922,684C906,709 897,738 899,768C901,788 906,808 917,826C920,827 924,825 926,824C926,824 960,811 960,811 Z M1345,892C1345,892 1356,898 1356,898C1356,898 1350,888 1350,888C1350,888 1319,837 1319,837C1289,807 1252,788 1210,784C1156,777 1104,790 1055,807C1026,817 998,829 970,841C896,873 803,890 729,849C725,854 722,859 719,864C719,864 546,1151 546,1151C570,1163 600,1159 625,1152C681,1136 744,1092 791,1056C791,1056 859,1004 859,1004C859,1004 891,981 891,981C963,929 1069,874 1157,861C1222,851 1290,860 1345,892 Z M1252,1086C1271,1109 1280,1138 1276,1168C1275,1173 1271,1177 1268,1179C1263,1181 1256,1182 1253,1178C1253,1178 1241,1166 1241,1166C1221,1146 1190,1149 1169,1171C1153,1188 1153,1213 1168,1231C1178,1244 1194,1250 1210,1251C1210,1251 1242,1252 1242,1252C1265,1250 1287,1246 1310,1243C1310,1243 1350,1237 1350,1237C1319,1218 1299,1190 1304,1154C1307,1127 1321,1099 1344,1086C1369,1071 1400,1071 1426,1084C1428,1043 1410,998 1386,967C1366,942 1341,924 1313,910C1238,876 1154,886 1079,914C1029,934 982,958 937,988C904,1009 874,1032 843,1056C843,1056 812,1080 812,1080C767,1114 718,1148 666,1171C623,1189 573,1199 530,1178C530,1178 479,1263 479,1263C471,1278 473,1295 482,1308C490,1321 505,1328 521,1327C521,1327 606,1327 606,1327C661,1309 708,1266 752,1229C752,1229 811,1179 811,1179C811,1179 835,1160 835,1160C868,1134 901,1110 937,1088C965,1072 993,1058 1023,1048C1060,1035 1098,1030 1137,1033C1180,1037 1223,1052 1252,1086 Z M1345,896C1346,895 1347,894 1347,894C1344,894 1344,894 1343,895C1343,895 1344,897 1345,896 Z M1388,1265C1388,1265 1322,1273 1322,1273C1322,1273 1295,1277 1295,1277C1272,1281 1250,1284 1226,1284C1226,1284 1199,1282 1199,1282C1156,1274 1122,1241 1126,1195C1129,1159 1158,1131 1192,1123C1209,1119 1225,1122 1241,1129C1227,1093 1191,1074 1155,1067C1096,1056 1044,1069 993,1094C962,1110 932,1127 904,1148C904,1148 867,1176 867,1176C867,1176 846,1192 846,1192C846,1192 790,1238 790,1238C790,1238 767,1258 767,1258C767,1258 759,1265 759,1265C759,1265 739,1281 739,1281C739,1281 704,1309 704,1309C704,1309 678,1327 678,1327C678,1327 1536,1327 1536,1327C1543,1327 1549,1326 1555,1323C1509,1275 1455,1261 1388,1265 Z M1344,1191C1353,1202 1365,1210 1378,1217C1396,1224 1414,1231 1434,1234C1463,1237 1489,1242 1515,1255C1538,1266 1559,1281 1577,1300C1582,1287 1581,1273 1574,1261C1574,1261 1457,1067 1457,1067C1458,1084 1457,1101 1452,1117C1450,1124 1446,1130 1439,1131C1432,1133 1426,1129 1422,1122C1416,1112 1404,1108 1392,1107C1374,1104 1355,1112 1345,1128C1333,1147 1329,1173 1344,1191 Z M491,1148C489,1148 489,1150 489,1151C490,1152 491,1153 492,1152C493,1152 494,1150 494,1149C494,1148 492,1147 491,1148 Z M1428,1242C1426,1241 1426,1244 1428,1243C1429,1244 1429,1242 1428,1242 Z "/><path fill="#326A81" d="M1252,1086C1223,1052 1180,1037 1137,1033C1098,1030 1060,1035 1023,1048C993,1058 965,1072 937,1088C901,1110 868,1134 835,1160C835,1160 811,1179 811,1179C811,1179 752,1229 752,1229C708,1266 661,1309 606,1327C606,1327 521,1327 521,1327C505,1328 490,1321 482,1308C473,1295 471,1278 479,1263C479,1263 530,1178 530,1178C573,1199 623,1189 666,1171C718,1148 767,1114 812,1080C812,1080 843,1056 843,1056C874,1032 904,1009 937,988C982,958 1029,934 1079,914C1154,886 1238,876 1313,910C1341,924 1366,942 1386,967C1410,998 1428,1043 1426,1084C1400,1071 1369,1071 1344,1086C1321,1099 1307,1127 1304,1154C1299,1190 1319,1218 1350,1237C1350,1237 1310,1243 1310,1243C1287,1246 1265,1250 1242,1252C1242,1252 1210,1251 1210,1251C1194,1250 1178,1244 1168,1231C1153,1213 1153,1188 1169,1171C1190,1149 1221,1146 1241,1166C1241,1166 1253,1178 1253,1178C1256,1182 1263,1181 1268,1179C1271,1177 1275,1173 1276,1168C1280,1138 1271,1109 1252,1086 Z "/><path fill="#189297" d="M1388,1265C1455,1261 1509,1275 1555,1323C1549,1326 1543,1327 1536,1327C1536,1327 678,1327 678,1327C678,1327 704,1309 704,1309C704,1309 739,1281 739,1281C739,1281 759,1265 759,1265C759,1265 767,1258 767,1258C767,1258 790,1238 790,1238C790,1238 846,1192 846,1192C846,1192 867,1176 867,1176C867,1176 904,1148 904,1148C932,1127 962,1110 993,1094C1044,1069 1096,1056 1155,1067C1191,1074 1227,1093 1241,1129C1225,1122 1209,1119 1192,1123C1158,1131 1129,1159 1126,1195C1122,1241 1156,1274 1199,1282C1199,1282 1226,1284 1226,1284C1250,1284 1272,1281 1295,1277C1295,1277 1322,1273 1322,1273C1322,1273 1388,1265 1388,1265 Z "/><path fill="#12808F" d="M1350,888C1348,889 1346,890 1345,892C1290,860 1222,851 1157,861C1069,874 963,929 891,981C891,981 859,1004 859,1004C859,1004 791,1056 791,1056C744,1092 681,1136 625,1152C600,1159 570,1163 546,1151C546,1151 719,864 719,864C722,859 725,854 729,849C803,890 896,873 970,841C998,829 1026,817 1055,807C1104,790 1156,777 1210,784C1252,788 1289,807 1319,837C1319,837 1350,888 1350,888 Z "/><path fill="#F05657" d="M1042,598C994,594 947,612 914,646C865,696 853,772 887,835C864,840 842,842 820,842C820,842 808,841 808,841C786,838 765,833 744,822C744,822 993,409 993,409C1003,397 1019,391 1034,393C1051,396 1061,406 1069,421C1069,421 1154,563 1154,563C1154,563 1236,699 1236,699C1236,699 1279,771 1279,771C1255,760 1231,754 1205,752C1205,752 1191,751 1191,751C1191,751 1190,736 1190,736C1179,661 1118,603 1042,598 Z "/><path fill="#F1E181" d="M960,811C960,811 926,824 926,824C924,825 920,827 917,826C906,808 901,788 899,768C897,738 906,709 922,684C942,656 978,633 1012,630C1012,630 1024,628 1024,628C1048,626 1072,634 1093,644C1093,644 1102,650 1102,650C1102,650 1116,661 1116,661C1121,665 1125,670 1129,675C1144,692 1154,712 1158,734C1159,740 1161,746 1160,752C1126,754 1093,761 1061,772C1061,772 1022,785 1022,785C1022,785 1005,792 1005,792C1005,792 960,811 960,811 Z "/><path fill="#12808F" d="M1344,1191C1329,1173 1333,1147 1345,1128C1355,1112 1374,1104 1392,1107C1404,1108 1416,1112 1422,1122C1426,1129 1432,1133 1439,1131C1446,1130 1450,1124 1452,1117C1457,1101 1458,1084 1457,1067C1457,1067 1574,1261 1574,1261C1581,1273 1582,1287 1577,1300C1559,1281 1538,1266 1515,1255C1489,1242 1463,1237 1434,1234C1414,1231 1396,1224 1378,1217C1365,1210 1353,1202 1344,1191 Z "/></svg><span>Lịch Tam Cốc</span></span><button id="lui" class="lui" hidden>‹ Lịch</button><select id="ten" aria-label="Bạn là ai" hidden></select></div>
+  <div class="hieu"><span id="hieu" style="display:contents"><svg class="logo" viewBox="400 320 1250 1080" aria-hidden="true"><path fill="#FAFCF8" d="M502,1383C493,1382 485,1379 477,1376C468,1373 460,1367 453,1361C414,1328 406,1273 432,1230C432,1230 489,1136 489,1136C489,1136 508,1104 508,1104C508,1104 687,806 687,806C687,806 750,701 750,701C750,701 938,390 938,390C957,355 993,333 1034,336C1067,338 1096,356 1113,384C1113,384 1216,555 1216,555C1216,555 1376,821 1376,821C1376,821 1539,1091 1539,1091C1539,1091 1621,1228 1621,1228C1633,1247 1640,1269 1638,1292C1635,1314 1628,1334 1612,1351C1596,1368 1572,1384 1548,1384C1548,1384 507,1384 507,1384C505,1383 504,1383 502,1383 Z M1042,598C1118,603 1179,661 1190,736C1190,736 1191,751 1191,751C1191,751 1205,752 1205,752C1231,754 1255,760 1279,771C1279,771 1236,699 1236,699C1236,699 1154,563 1154,563C1154,563 1069,421 1069,421C1061,406 1051,396 1034,393C1019,391 1003,397 993,409C993,409 744,822 744,822C765,833 786,838 808,841C808,841 820,842 820,842C842,842 864,840 887,835C853,772 865,696 914,646C947,612 994,594 1042,598 Z M960,811C960,811 1005,792 1005,792C1005,792 1022,785 1022,785C1022,785 1061,772 1061,772C1093,761 1126,754 1160,752C1161,746 1159,740 1158,734C1154,712 1144,692 1129,675C1125,670 1121,665 1116,661C1116,661 1102,650 1102,650C1102,650 1093,644 1093,644C1072,634 1048,626 1024,628C1024,628 1012,630 1012,630C978,633 942,656 922,684C906,709 897,738 899,768C901,788 906,808 917,826C920,827 924,825 926,824C926,824 960,811 960,811 Z M1345,892C1345,892 1356,898 1356,898C1356,898 1350,888 1350,888C1350,888 1319,837 1319,837C1289,807 1252,788 1210,784C1156,777 1104,790 1055,807C1026,817 998,829 970,841C896,873 803,890 729,849C725,854 722,859 719,864C719,864 546,1151 546,1151C570,1163 600,1159 625,1152C681,1136 744,1092 791,1056C791,1056 859,1004 859,1004C859,1004 891,981 891,981C963,929 1069,874 1157,861C1222,851 1290,860 1345,892 Z M1252,1086C1271,1109 1280,1138 1276,1168C1275,1173 1271,1177 1268,1179C1263,1181 1256,1182 1253,1178C1253,1178 1241,1166 1241,1166C1221,1146 1190,1149 1169,1171C1153,1188 1153,1213 1168,1231C1178,1244 1194,1250 1210,1251C1210,1251 1242,1252 1242,1252C1265,1250 1287,1246 1310,1243C1310,1243 1350,1237 1350,1237C1319,1218 1299,1190 1304,1154C1307,1127 1321,1099 1344,1086C1369,1071 1400,1071 1426,1084C1428,1043 1410,998 1386,967C1366,942 1341,924 1313,910C1238,876 1154,886 1079,914C1029,934 982,958 937,988C904,1009 874,1032 843,1056C843,1056 812,1080 812,1080C767,1114 718,1148 666,1171C623,1189 573,1199 530,1178C530,1178 479,1263 479,1263C471,1278 473,1295 482,1308C490,1321 505,1328 521,1327C521,1327 606,1327 606,1327C661,1309 708,1266 752,1229C752,1229 811,1179 811,1179C811,1179 835,1160 835,1160C868,1134 901,1110 937,1088C965,1072 993,1058 1023,1048C1060,1035 1098,1030 1137,1033C1180,1037 1223,1052 1252,1086 Z M1345,896C1346,895 1347,894 1347,894C1344,894 1344,894 1343,895C1343,895 1344,897 1345,896 Z M1388,1265C1388,1265 1322,1273 1322,1273C1322,1273 1295,1277 1295,1277C1272,1281 1250,1284 1226,1284C1226,1284 1199,1282 1199,1282C1156,1274 1122,1241 1126,1195C1129,1159 1158,1131 1192,1123C1209,1119 1225,1122 1241,1129C1227,1093 1191,1074 1155,1067C1096,1056 1044,1069 993,1094C962,1110 932,1127 904,1148C904,1148 867,1176 867,1176C867,1176 846,1192 846,1192C846,1192 790,1238 790,1238C790,1238 767,1258 767,1258C767,1258 759,1265 759,1265C759,1265 739,1281 739,1281C739,1281 704,1309 704,1309C704,1309 678,1327 678,1327C678,1327 1536,1327 1536,1327C1543,1327 1549,1326 1555,1323C1509,1275 1455,1261 1388,1265 Z M1344,1191C1353,1202 1365,1210 1378,1217C1396,1224 1414,1231 1434,1234C1463,1237 1489,1242 1515,1255C1538,1266 1559,1281 1577,1300C1582,1287 1581,1273 1574,1261C1574,1261 1457,1067 1457,1067C1458,1084 1457,1101 1452,1117C1450,1124 1446,1130 1439,1131C1432,1133 1426,1129 1422,1122C1416,1112 1404,1108 1392,1107C1374,1104 1355,1112 1345,1128C1333,1147 1329,1173 1344,1191 Z M491,1148C489,1148 489,1150 489,1151C490,1152 491,1153 492,1152C493,1152 494,1150 494,1149C494,1148 492,1147 491,1148 Z M1428,1242C1426,1241 1426,1244 1428,1243C1429,1244 1429,1242 1428,1242 Z "/><path fill="#326A81" d="M1252,1086C1223,1052 1180,1037 1137,1033C1098,1030 1060,1035 1023,1048C993,1058 965,1072 937,1088C901,1110 868,1134 835,1160C835,1160 811,1179 811,1179C811,1179 752,1229 752,1229C708,1266 661,1309 606,1327C606,1327 521,1327 521,1327C505,1328 490,1321 482,1308C473,1295 471,1278 479,1263C479,1263 530,1178 530,1178C573,1199 623,1189 666,1171C718,1148 767,1114 812,1080C812,1080 843,1056 843,1056C874,1032 904,1009 937,988C982,958 1029,934 1079,914C1154,886 1238,876 1313,910C1341,924 1366,942 1386,967C1410,998 1428,1043 1426,1084C1400,1071 1369,1071 1344,1086C1321,1099 1307,1127 1304,1154C1299,1190 1319,1218 1350,1237C1350,1237 1310,1243 1310,1243C1287,1246 1265,1250 1242,1252C1242,1252 1210,1251 1210,1251C1194,1250 1178,1244 1168,1231C1153,1213 1153,1188 1169,1171C1190,1149 1221,1146 1241,1166C1241,1166 1253,1178 1253,1178C1256,1182 1263,1181 1268,1179C1271,1177 1275,1173 1276,1168C1280,1138 1271,1109 1252,1086 Z "/><path fill="#189297" d="M1388,1265C1455,1261 1509,1275 1555,1323C1549,1326 1543,1327 1536,1327C1536,1327 678,1327 678,1327C678,1327 704,1309 704,1309C704,1309 739,1281 739,1281C739,1281 759,1265 759,1265C759,1265 767,1258 767,1258C767,1258 790,1238 790,1238C790,1238 846,1192 846,1192C846,1192 867,1176 867,1176C867,1176 904,1148 904,1148C932,1127 962,1110 993,1094C1044,1069 1096,1056 1155,1067C1191,1074 1227,1093 1241,1129C1225,1122 1209,1119 1192,1123C1158,1131 1129,1159 1126,1195C1122,1241 1156,1274 1199,1282C1199,1282 1226,1284 1226,1284C1250,1284 1272,1281 1295,1277C1295,1277 1322,1273 1322,1273C1322,1273 1388,1265 1388,1265 Z "/><path fill="#12808F" d="M1350,888C1348,889 1346,890 1345,892C1290,860 1222,851 1157,861C1069,874 963,929 891,981C891,981 859,1004 859,1004C859,1004 791,1056 791,1056C744,1092 681,1136 625,1152C600,1159 570,1163 546,1151C546,1151 719,864 719,864C722,859 725,854 729,849C803,890 896,873 970,841C998,829 1026,817 1055,807C1104,790 1156,777 1210,784C1252,788 1289,807 1319,837C1319,837 1350,888 1350,888 Z "/><path fill="#F05657" d="M1042,598C994,594 947,612 914,646C865,696 853,772 887,835C864,840 842,842 820,842C820,842 808,841 808,841C786,838 765,833 744,822C744,822 993,409 993,409C1003,397 1019,391 1034,393C1051,396 1061,406 1069,421C1069,421 1154,563 1154,563C1154,563 1236,699 1236,699C1236,699 1279,771 1279,771C1255,760 1231,754 1205,752C1205,752 1191,751 1191,751C1191,751 1190,736 1190,736C1179,661 1118,603 1042,598 Z "/><path fill="#F1E181" d="M960,811C960,811 926,824 926,824C924,825 920,827 917,826C906,808 901,788 899,768C897,738 906,709 922,684C942,656 978,633 1012,630C1012,630 1024,628 1024,628C1048,626 1072,634 1093,644C1093,644 1102,650 1102,650C1102,650 1116,661 1116,661C1121,665 1125,670 1129,675C1144,692 1154,712 1158,734C1159,740 1161,746 1160,752C1126,754 1093,761 1061,772C1061,772 1022,785 1022,785C1022,785 1005,792 1005,792C1005,792 960,811 960,811 Z "/><path fill="#12808F" d="M1344,1191C1329,1173 1333,1147 1345,1128C1355,1112 1374,1104 1392,1107C1404,1108 1416,1112 1422,1122C1426,1129 1432,1133 1439,1131C1446,1130 1450,1124 1452,1117C1457,1101 1458,1084 1457,1067C1457,1067 1574,1261 1574,1261C1581,1273 1582,1287 1577,1300C1559,1281 1538,1266 1515,1255C1489,1242 1463,1237 1434,1234C1414,1231 1396,1224 1378,1217C1365,1210 1353,1202 1344,1191 Z "/></svg><span>Lịch Tam Cốc</span></span><button id="lui" class="lui" hidden>‹ Lịch</button><button id="tk" class="tk" hidden></button><select id="ten" aria-label="Bạn là ai" hidden></select></div>
   <div class="ky" hidden><div id="tenky"></div><button data-m="-1">‹</button><button data-m="1">›</button></div>
   <div class="xem" hidden><button data-x="nay">Tuần này</button><button data-x="sau">Tuần sau</button><button data-x="thang">Tháng này</button></div>
 </div></div>
@@ -204,17 +217,17 @@ label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
     <div id="bang" class="the bang"></div>
   </section>
 </main>
-<nav class="chan" hidden aria-label="Thao tác"><div class="giua"><button data-v="toi">Báo bận</button><button data-v="xep">Xếp ca</button><button data-v="viec">Thêm việc</button></div></nav>
+<nav class="chan" hidden aria-label="Thao tác"><div class="giua"><button data-v="toi">Báo bận</button><button data-v="nay" hidden>Việc hôm nay</button><button data-v="xep">Xếp ca</button><button data-v="viec">Thêm việc</button></div></nav>
 <dialog id="tam"><div class="trongtam"><header><b></b><button>Đóng</button></header><div></div></div></dialog>
 <div id="bao" role="status" hidden></div>
 <script>
 (function(){
 var API="https://script.google.com/macros/s/AKfycbxKgBWVKfMO4Ft3KX9SfIgAhGZK0K9GnYVoFS70u_T0kInIJ2C2R8xi86S9KH6cUDK44A/exec";
-(function(q){document.body.dataset.nv=(q.get('nv')||'').replace(/[^A-Za-z0-9]/g,'');document.body.dataset.xem=(q.get('xem')||'').replace(/[^a-z]/g,'')})(new URLSearchParams(location.search));
+var XEM=(new URLSearchParams(location.search).get('xem')||'').replace(/[^a-z]/g,'');
 var $=function(i){return document.getElementById(i)},qs=function(s){return document.querySelector(s)},qa=function(s){return document.querySelectorAll(s)};
 var THU=['Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy','Chủ nhật'],TAT=['T2','T3','T4','T5','T6','T7','CN'],NGHI='OFF';
 var D=null,ban={},chot={},lam={},toi='',tuan='',ngay='',thang='',xem='',man='lich',kieu='thang',co='';
-var cho={},dangChot=false,lamCu={},lamCho={},lamDang=false,henCa,viecCho={},dangThem=false,hen,phien=0;
+var cho={},dangChot=false,lamCu={},lamCho={},lamDang=false,henCa,viecCho={},tichM={},tichCho={},moNV=false,dangThem=false,hen,phien=0;
 
 function cong(s,n){var p=s.split('-').map(Number);return new Date(Date.UTC(p[0],p[1]-1,p[2]+n)).toISOString().slice(0,10)}
 function thu(s){var p=s.split('-').map(Number);return(new Date(Date.UTC(p[0],p[1]-1,p[2])).getUTCDay()+6)%7}
@@ -222,14 +235,17 @@ function t2(s){return cong(s,-thu(s))}
 function dm(s){return s.slice(8)+'/'+s.slice(5,7)}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function nut(c,x,f){var b=el('button',c,x);b.type='button';b.onclick=f;return b}
-function nho(v){try{if(v===undefined)return localStorage.getItem('nv');localStorage.setItem('nv',v)}catch(e){return ''}}
+/* Mã đăng nhập nằm sau dấu # nên không gửi tới máy chủ của trang; giữ trên địa chỉ để biểu tượng ở màn hình chính vẫn nhớ. */
+var ma='';
+function nhoMa(v){ma=v;try{v?localStorage.setItem('ma',v):localStorage.removeItem('ma')}catch(e){}history.replaceState(null,'',location.pathname+location.search+(v?'#ma='+v:''))}
+function timMa(){var m=/ma=([a-z0-9]+)/i.exec(location.hash),l='';try{l=localStorage.getItem('ma')||''}catch(e){}nhoMa(m?m[1]:l)}
 /* Không gửi cookie Google, nên máy đăng nhập nhiều tài khoản vẫn chạy. Quá 40 giây coi như mất mạng. */
 function goi(ham,ts,ok,loi){
   var c=new AbortController(),h=setTimeout(function(){c.abort()},40000);
-  fetch(API,{method:'POST',credentials:'omit',body:JSON.stringify({ham:ham,ts:ts}),signal:c.signal})
+  fetch(API,{method:'POST',credentials:'omit',body:JSON.stringify({ma:ma,ham:ham,ts:ts}),signal:c.signal})
     .then(function(r){return r.json()})
     .then(function(r){clearTimeout(h);return r},function(){clearTimeout(h);return{ok:false,loi:'lỗi mạng'}})
-    .then(function(r){r.ok?ok(r.kq):loi({message:r.loi})});
+    .then(function(r){if(!r.ok&&r.loi==='CAN_MA')return hoiMa(true);r.ok?ok(r.kq):loi({message:r.loi})});
 }
 function bao(x,loi){var b=$('bao');clearTimeout(hen);b.textContent=x;b.className=loi?'loi':'';($('tam').open?$('tam'):document.body).appendChild(b);b.hidden=false;hen=setTimeout(function(){b.hidden=true},loi?6000:1500)}
 function vi(e){return(e&&e.message)||'lỗi mạng'}
@@ -239,7 +255,7 @@ function nguoi(id){return D.nv.filter(function(n){return n.id===id})[0]}
 function caBan(x){return D.ca.filter(function(c){return x.ca.indexOf(c.id)>=0})}
 function caLam(ma){return D.ca.filter(function(c){return ma.split(',').indexOf(c.id)>=0})}
 function suaDuoc(n){return n>=cong(D.homNay,-7)}
-function coViecCho(){return dangChot||dangThem||lamDang||Object.keys(cho).length+Object.keys(lamCho).length+Object.keys(viecCho).length>0}
+function coViecCho(){return dangChot||dangThem||lamDang||Object.keys(cho).length+Object.keys(lamCho).length+Object.keys(viecCho).length+Object.keys(tichCho).length>0}
 /* Giờ của ca đọc từ cột Giờ, không có thì đọc từ tên ca, ví dụ "Ca 9h-18h". */
 function gioCa(c){var m=/(\d{1,2})\s*h?\s*[-–]\s*(\d{1,2})/.exec(c.gio||c.ten);return m&&+m[1]<+m[2]?[+m[1],+m[2]]:null}
 function gonCa(c){var g=gioCa(c);return g?g[0]+'h-'+g[1]+'h':c.ten}
@@ -251,7 +267,19 @@ function mauCa(cs){return cs.length>1?'ca2':D.ca.indexOf(cs[0])%2?'chieu':'sang'
 function trung(n,nv){var b=lay(n,nv).ca;return caLam(layLam(n,nv)).some(function(c){return b.indexOf(c.id)>=0})}
 function viecNgay(n){return D.viec.filter(function(v){return v.ngay===n})}
 
+function hoiMa(sai){
+  nhoMa('');D=null;if($('tam').open)$('tam').close();
+  ['lich','motngay','toi','xep'].forEach(function(x){$(x).hidden=true});qs('.chan').hidden=qs('.ky').hidden=qs('.xem').hidden=$('ten').hidden=$('tk').hidden=$('lui').hidden=true;$('hieu').style.display='contents';
+  var c=$('cho');c.hidden=false;c.textContent='';var f=el('form','the vao');
+  f.appendChild(el('b','','Mở lịch bằng link riêng của bạn'));
+  f.appendChild(el('p','',sai?'Mã này không đúng hoặc đã bị khoá. Bạn xin quản lý link mới, hoặc nhập lại mã.':'Bấm vào link quản lý gửi cho bạn, hoặc nhập mã đăng nhập ở đây.'));
+  f.appendChild(nhan('Mã đăng nhập','oma'));var i=el('input','nhap');i.id='oma';i.autocomplete='off';i.autocapitalize='none';i.spellcheck=false;f.appendChild(i);
+  var b=el('button','chinh','Vào lịch');f.appendChild(b);
+  f.onsubmit=function(e){e.preventDefault();var m=/([a-z0-9]{10,})\s*$/i.exec(i.value);if(!m){i.focus();return bao('Mã đăng nhập gồm 12 ký tự.',true)}nhoMa(m[1].toLowerCase());c.textContent='Đang tải lịch…';tai()};
+  c.appendChild(f);
+}
 function tai(){
+  if(!ma)return hoiMa(false);
   var luot=phien;
   goi('layDuLieu',[],function(d){
     /* Bỏ kết quả cũ nếu trong lúc tải người dùng vừa sửa gì đó. */
@@ -259,16 +287,16 @@ function tai(){
     D=d;ban={};chot={};lam={};
     d.ban.forEach(function(b){ban[b.ngay+'|'+b.nv]={ca:b.ca,lyDo:b.lyDo}});
     d.chot.forEach(function(c){chot[c.tuan+'|'+c.nv]=c.luc});
+    tichM={};d.tich.forEach(function(t){tichM[t.ngay+'|'+t.id]=t});
     d.lam.forEach(function(c){lam[c.ngay+'|'+c.nv]=c.ca});
     if(dau){
-      var m=document.body.dataset.nv||nho()||'',x=document.body.dataset.xem;toi=nguoi(m)?m:'';
+      var x=XEM;
       tuan=cong(t2(d.homNay),7);xem=t2(d.homNay);ngay=d.homNay;thang=ngay.slice(0,7);co=d.ca[0]?d.ca[0].id:NGHI;
-      $('cho').hidden=true;ve();
-      if(x==='tuan'){kieu='tuan';ve()}
-      if(x==='baoban')moMan('toi');if(x==='xepca')moMan('xep');if(x==='viec')moThem();
+      $('cho').hidden=true;      toi=nguoi(d.toi.id)?d.toi.id:d.nv[0].id;if(x==='tuan')kieu='tuan';ve();
+      if(x==='baoban')moMan('toi');if(d.toi.ql&&x==='xepca')moMan('xep');if(d.toi.ql&&x==='viec')moThem();
       return;
     }
-    if(!nguoi(toi))toi='';
+    if(!d.toi.ql||!nguoi(toi))toi=nguoi(d.toi.id)?d.toi.id:d.nv[0].id;if(!d.toi.ql&&man==='xep')man='lich';
     var a=document.activeElement;if(a&&a.className==='lydo')return;
     ve();
   },function(){
@@ -281,7 +309,8 @@ function tai(){
 function ve(){
   var s=$('ten');s.textContent='';
   D.nv.forEach(function(n){var o=el('option','',n.ten);o.value=n.id;s.appendChild(o)});
-  s.value=toi;s.hidden=man!=='toi';
+  s.value=toi;s.hidden=man!=='toi'||!D.toi.ql;$('tk').hidden=man!=='lich';$('tk').textContent=D.toi.ten;
+  qs('.chan').classList.toggle('nv',!D.toi.ql);qa('[data-v]').forEach(function(b){b.hidden=b.dataset.v==='nay'?D.toi.ql:b.dataset.v!=='toi'&&!D.toi.ql});
   var chinh=man==='lich';
   $('hieu').style.display=chinh?'contents':'none';$('lui').hidden=chinh;
   qs('.ky').hidden=false;qs('.xem').hidden=!chinh;qs('.chan').hidden=!chinh;
@@ -294,7 +323,6 @@ function dauKy(ten,truoc,sau,dv){
 }
 function dauTuan(t){dauKy(dm(t)+' - '+dm(cong(t,6)),cong(t,-7)>=D.tu,t<=cong(D.homNay,350),'Tuần')}
 function moMan(m){
-  if(m==='toi'&&!toi)return hoiTen(function(){moMan('toi')});
   man=m;ve();window.scrollTo(0,0);
 }
 
@@ -352,9 +380,44 @@ function veNgayVao(h,n){
   var ds=viecNgay(n),k=el('h3','','Việc trong ngày');
   if(ds.length)k.appendChild(el('small','',ds.filter(function(v){return v.xong}).length+'/'+ds.length+' xong'));h.appendChild(k);
   var w=el('div','the lich');ds.forEach(function(v){w.appendChild(veViec(v))});
-  if(suaDuoc(n))w.appendChild(nut('themviec','+ Thêm việc',function(){moThem(n)}));
-  else if(!ds.length)w.appendChild(el('p','nhac trongtam','Không có việc nào được ghi.'));
+  if(suaDuoc(n)&&D.toi.ql)w.appendChild(nut('themviec','+ Thêm việc',function(){moThem(n)}));
+  else if(!ds.length)w.appendChild(el('p','trongviec','Không có việc riêng nào.'));
   h.appendChild(w);
+  if(D.toi.ql)veMau(h,n,true);veMau(h,n,false);
+}
+/* Việc mẫu theo vai trò, lặp theo ngày hoặc theo thứ. */
+function mauNgay(n,ql){var t=TAT[thu(n)];return n<'2026-12-23'?[]:D.mau.filter(function(m){return m.ql===ql&&(!m.thu.length||m.thu.indexOf(t)>=0)})}
+function veMau(h,n,ql){
+  var ds=mauNgay(n,ql);if(!ds.length)return;
+  var gap=D.toi.ql&&!ql,x=el(gap?'details':'div','mau'),k=el(gap?'summary':'h3','',ql?'Quản lý vận hành':D.toi.ql?'Nhân viên bán hàng':'Việc của ca bán hàng');
+  k.appendChild(el('small','',ds.filter(function(m){return tichM[n+'|'+m.id]}).length+'/'+ds.length+' xong'));x.appendChild(k);
+  if(gap){x.open=moNV;x.ontoggle=function(){moNV=x.open}}
+  var nh=[];ds.forEach(function(m){if(nh.indexOf(m.nhom)<0)nh.push(m.nhom)});
+  nh.forEach(function(g){
+    var w=el('div','the lich');w.appendChild(el('div','nhom',g));
+    ds.forEach(function(m){
+      if(m.nhom!==g)return;var t=tichM[n+'|'+m.id],r=el('div','viec'+(t?' xong':'')),b=nut('tich',null,function(){tichMau(n,m.id)});
+      b.setAttribute('role','checkbox');b.setAttribute('aria-checked',!!t);b.setAttribute('aria-label',m.viec);b.disabled=!suaDuoc(n)||n>D.homNay;
+      var c=nut('chuviec',null,b.onclick);c.disabled=b.disabled;c.tabIndex=-1;c.appendChild(el('span','',m.viec));if(t)c.appendChild(el('small','',t.ai+(t.luc?' lúc '+t.luc.slice(11):'')));
+      r.appendChild(b);r.appendChild(c);w.appendChild(r);
+    });
+    x.appendChild(w);
+  });
+  h.appendChild(x);
+}
+function tichMau(n,id){
+  phien++;var k=n+'|'+id,q=tichCho[k];if(!q)q=tichCho[k]={cu:tichM[k],chay:false};
+  if(tichM[k])delete tichM[k];else tichM[k]={ai:D.toi.ten,luc:''};
+  ve();guiTich(k,n,id);
+}
+function guiTich(k,n,id){
+  var q=tichCho[k];if(q.chay)return;q.chay=true;var gui=!!tichM[k];bao('Đang lưu…');
+  goi('tichMau',[n,id,gui],function(r){
+    q.chay=false;q.cu=gui?r:undefined;if(!!tichM[k]!==gui)return guiTich(k,n,id);
+    delete tichCho[k];if(gui)tichM[k]=r;ve();bao('Đã lưu');
+  },function(e){
+    delete tichCho[k];if(q.cu)tichM[k]=q.cu;else delete tichM[k];ve();bao('Chưa lưu được: '+vi(e)+'. Bấm lại giúp mình.',true);
+  });
 }
 function veTruc(n){
   var g=D.ca.map(gioCa),coGio=g.length&&g.indexOf(null)<0,w=el('div','the truc'),a=0,z=D.ca.length;
@@ -370,7 +433,7 @@ function veTruc(n){
   }
   D.nv.forEach(function(p){
     var ma=layLam(n,p.id),cs=caLam(ma),x=lay(n,p.id),bs=caBan(x);
-    var r=nut('hang',null,function(){moCa(n,p)});r.disabled=!suaDuoc(n);r.appendChild(el('b','',p.ten));
+    var r=nut('hang',null,function(){moCa(n,p)});r.disabled=!suaDuoc(n)||!D.toi.ql;r.appendChild(el('b','',p.ten));
     var c=el('span'),l=el('span','duong');c.appendChild(l);
     if(ma===NGHI)l.appendChild(el('span','nghi','Nghỉ'));
     else if(cs.length)l.appendChild(dat1(el('span',mauCa(cs),gonNhieu(cs)),cs));
@@ -387,16 +450,15 @@ function veTruc(n){
 function veViec(v){
   var w=el('div','viec'+(v.xong?' xong':'')),b=nut('tich',null,function(){tich(v.id)});
   b.setAttribute('role','checkbox');b.setAttribute('aria-checked',v.xong);b.setAttribute('aria-label',v.viec);b.disabled=!suaDuoc(v.ngay);w.appendChild(b);
-  var c=nut('chuviec',null,function(){moSuaViec(v.id)});c.disabled=b.disabled;c.appendChild(el('span','',v.viec));
+  var c=nut('chuviec',null,function(){moSuaViec(v.id)});c.disabled=b.disabled||!D.toi.ql;c.appendChild(el('span','',v.viec));
   var g=nguoi(v.giao),m=[];if(g)m.push('Giao '+g.ten);if(v.xong)m.push((v.ai?v.ai+' xong':'Xong')+(v.luc?' lúc '+v.luc.slice(11)+(v.luc.slice(0,5)!==dm(v.ngay)?' ngày '+v.luc.slice(0,5):''):''));
   if(m.length)c.appendChild(el('small','',m.join(' · ')));
   w.appendChild(c);return w;
 }
 function timViec(id){return D.viec.filter(function(v){return v.id===id})[0]}
 function tich(id){
-  if(!toi)return hoiTen(function(){tich(id)});
   var v=timViec(id);if(!v)return;
-  doiViec(v,{xong:!v.xong,ai:toi},{xong:!v.xong,ai:nguoi(toi).ten,luc:''});
+  doiViec(v,{xong:!v.xong},{xong:!v.xong,ai:D.toi.ten,luc:''});
 }
 /* Mỗi việc chỉ một lượt ghi tại một lúc, bấm nhanh thì gửi tiếp trạng thái cuối. */
 function doiViec(v,gui,hien){
@@ -426,9 +488,6 @@ function moTam(ten,tren,dung){
 function dongTam(){$('tam').close()}
 $('tam').querySelector('header button').onclick=dongTam;
 $('tam').onclick=function(e){if(e.target===this)dongTam()};
-function hoiTen(xong){
-  moTam('Bạn là ai?',false,function(h){D.nv.forEach(function(n){h.appendChild(nut('chonmot khongmau',n.ten,function(){toi=n.id;nho(toi);dongTam();xong()}))})});
-}
 function luaChonCa(){
   var r=D.ca.map(function(c){return{ma:c.id,ten:c.ten,mau:mauCa([c]),gon:gioCa(c)?gioCa(c)[0]+'h':c.ten}});
   if(D.ca.length>1)r.push({ma:D.ca.map(function(c){return c.id}).join(','),ten:'Cả '+D.ca.length+' ca',mau:'ca2',gon:'Cả'});
@@ -489,8 +548,8 @@ function moSuaViec(id){
 }
 $('ramh').onclick=function(){
   moTam('Đưa lịch ra màn hình điện thoại',false,function(h){
-    [['iPhone',['Mở link lịch bằng Safari. Nếu đang ở trong Zalo, bấm dấu ba chấm rồi mở bằng trình duyệt.','Bấm nút Chia sẻ (hình vuông có mũi tên lên).','Chọn "Thêm vào MH chính" rồi bấm Thêm.']],
-     ['Android',['Mở link lịch bằng Chrome.','Bấm dấu ba chấm ở góc trên.','Chọn "Thêm vào màn hình chính".']]].forEach(function(x){
+    [['iPhone',['Mở link riêng của bạn bằng Safari. Nếu đang ở trong Zalo, bấm dấu ba chấm rồi mở bằng trình duyệt.','Bấm nút Chia sẻ (hình vuông có mũi tên lên).','Chọn "Thêm vào MH chính" rồi bấm Thêm.']],
+     ['Android',['Mở link riêng của bạn bằng Chrome.','Bấm dấu ba chấm ở góc trên.','Chọn "Thêm vào màn hình chính".']]].forEach(function(x){
       h.appendChild(el('b','',x[0]));var o=el('ol');x[1].forEach(function(y){o.appendChild(el('li','',y))});h.appendChild(o)});
   });
 };
@@ -604,9 +663,13 @@ qa('[data-x]').forEach(function(b){b.onclick=function(){
   var x=b.dataset.x;kieu=x==='thang'?'thang':'tuan';
   if(x==='thang'){ngay=D.homNay;thang=ngay.slice(0,7)}else xem=cong(t2(D.homNay),x==='sau'?7:0);
   veLich()}});
-qa('[data-v]').forEach(function(b){b.onclick=function(){b.dataset.v==='viec'?moThem():moMan(b.dataset.v)}});
+qa('[data-v]').forEach(function(b){b.onclick=function(){if(b.dataset.v==='viec')return moThem();if(b.dataset.v!=='nay')return moMan(b.dataset.v);
+  kieu='thang';ngay=D.homNay;thang=ngay.slice(0,7);ve();var m=qs('#cngay .mau')||$('cngay');m.scrollIntoView({behavior:'smooth'})}});
 $('lui').onclick=function(){man='lich';ve();window.scrollTo(0,0);if(!coViecCho())tai()};
-$('ten').onchange=function(){toi=this.value;nho(toi);ve()};
+$('ten').onchange=function(){toi=this.value;ve()};
+$('tk').onclick=function(){moTam(D.toi.ten,false,function(h){
+  h.appendChild(el('p','nhac',D.toi.ql?'Tài khoản quản lý: xếp ca, giao việc, sửa lịch bận của cả đội.':'Tài khoản nhân viên: báo bận, tích việc của mình.'));
+  h.appendChild(nut('chonmot khongmau','Đăng xuất khỏi máy này',function(){hoiMa(false)}))})};
 /* Vuốt ngang trên lịch để sang tháng hoặc tuần khác. */
 var cx=null,cy;
 [$('luoi'),$('dstuan')].forEach(function(v){
@@ -615,7 +678,8 @@ var cx=null,cy;
 });
 document.addEventListener('visibilitychange',function(){if(!D)return;if(document.hidden)guiCa();else if(!coViecCho())tai()});
 setInterval(function(){if(!document.hidden&&D&&!coViecCho()&&!$('tam').open)tai()},60000);
-tai();
+window.addEventListener('hashchange',function(){var m=/ma=([a-z0-9]+)/i.exec(location.hash);if(m&&m[1]!==ma){nhoMa(m[1]);D=null;man='lich';$('cho').hidden=false;$('cho').textContent='Đang tải lịch…';tai()}});
+timMa();tai();
 })();
 </script>
 </body>
