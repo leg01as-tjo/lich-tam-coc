@@ -1,3 +1,3 @@
 # Lịch Tam Cốc
 
-Giao diện lịch nội bộ. Dữ liệu không nằm trong kho này.
+App đã chuyển sang https://app.thegatevnxk.com
