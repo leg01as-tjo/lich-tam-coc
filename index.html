@@ -833,7 +833,7 @@ function veNgay(n,i){
   }
   w.appendChild(g);
   if(x.ca.length&&!qua){
-    var l=el('input','lydo');l.placeholder='Lý do, nếu muốn ghi';l.maxLength=120;l.value=x.lyDo;l.setAttribute('aria-label','Lý do '+THU[i]+', cả đội thấy');
+    var l=el('input','lydo');l.placeholder='Lý do nếu có, cả đội thấy';l.maxLength=120;l.value=x.lyDo;l.setAttribute('aria-label','Lý do '+THU[i]+', cả đội thấy');
     var cua=toi;
     l.onchange=function(){var y=lay(n,cua);if(l.value.trim()!==y.lyDo)dat(n,y.ca,l.value.trim(),cua,true)};
     w.appendChild(l);
