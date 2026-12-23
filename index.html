@@ -99,6 +99,7 @@ h3{font-size:15px;margin:18px 2px 8px;font-weight:700;display:flex;justify-conte
 
 .trongviec{margin:0;padding:14px;color:var(--phu)}
 .nhom{padding:9px 14px;font-size:13px;font-weight:700;color:var(--bien);background:#f7f9f9;border-bottom:1px solid var(--vien)}
+.nhom.gap{color:var(--camdam);background:#fff3ee}
 .nhom+.viec{border:0}
 .mau .the+.the{margin-top:10px}
 .mau summary{display:flex;justify-content:space-between;align-items:center;min-height:52px;margin:18px 0 8px;padding:0 14px;border:1px solid var(--vien);border-radius:14px;background:var(--the);font-weight:700;cursor:pointer;list-style:none}
@@ -227,7 +228,7 @@ var XEM=(new URLSearchParams(location.search).get('xem')||'').replace(/[^a-z]/g,
 var $=function(i){return document.getElementById(i)},qs=function(s){return document.querySelector(s)},qa=function(s){return document.querySelectorAll(s)};
 var THU=['Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy','Chủ nhật'],TAT=['T2','T3','T4','T5','T6','T7','CN'],NGHI='OFF';
 var D=null,ban={},chot={},lam={},toi='',tuan='',ngay='',thang='',xem='',man='lich',kieu='thang',co='';
-var cho={},dangChot=false,lamCu={},lamCho={},lamDang=false,henCa,viecCho={},tichM={},tichCho={},moNV=false,dangThem=false,hen,phien=0;
+var cho={},dangChot=false,lamCu={},lamCho={},lamDang=false,henCa,viecCho={},tichM={},tichCho={},moMau={},dangThem=false,hen,phien=0;
 
 function cong(s,n){var p=s.split('-').map(Number);return new Date(Date.UTC(p[0],p[1]-1,p[2]+n)).toISOString().slice(0,10)}
 function thu(s){var p=s.split('-').map(Number);return(new Date(Date.UTC(p[0],p[1]-1,p[2])).getUTCDay()+6)%7}
@@ -383,18 +384,19 @@ function veNgayVao(h,n){
   if(suaDuoc(n)&&D.toi.ql)w.appendChild(nut('themviec','+ Thêm việc',function(){moThem(n)}));
   else if(!ds.length)w.appendChild(el('p','trongviec','Không có việc riêng nào.'));
   h.appendChild(w);
-  if(D.toi.ql)veMau(h,n,true);veMau(h,n,false);
+  ['VH','CH','NV'].forEach(function(v){veMau(h,n,v)});
 }
 /* Việc mẫu theo vai trò, lặp theo ngày hoặc theo thứ. */
-function mauNgay(n,ql){var t=TAT[thu(n)];return n<'2026-12-23'?[]:D.mau.filter(function(m){return m.ql===ql&&(!m.thu.length||m.thu.indexOf(t)>=0)})}
-function veMau(h,n,ql){
-  var ds=mauNgay(n,ql);if(!ds.length)return;
-  var gap=D.toi.ql&&!ql,x=el(gap?'details':'div','mau'),k=el(gap?'summary':'h3','',ql?'Quản lý vận hành':D.toi.ql?'Nhân viên bán hàng':'Việc của ca bán hàng');
+var VAI={VH:'Quản lý vận hành',CH:'Quản lý cửa hàng',NV:'Nhân viên bán hàng'};
+function mauNgay(n,v){var t=TAT[thu(n)];return n<'2026-12-23'?[]:D.mau.filter(function(m){return m.vt===v&&(!m.thu.length||m.thu.indexOf(t)>=0)})}
+function veMau(h,n,v){
+  var ds=mauNgay(n,v);if(!ds.length)return;
+  var gap=v!==D.toi.vt,x=el(gap?'details':'div','mau'),k=el(gap?'summary':'h3','',VAI[v]);
   k.appendChild(el('small','',ds.filter(function(m){return tichM[n+'|'+m.id]}).length+'/'+ds.length+' xong'));x.appendChild(k);
-  if(gap){x.open=moNV;x.ontoggle=function(){moNV=x.open}}
+  if(gap){x.open=!!moMau[v];x.ontoggle=function(){moMau[v]=x.open}}
   var nh=[];ds.forEach(function(m){if(nh.indexOf(m.nhom)<0)nh.push(m.nhom)});
   nh.forEach(function(g){
-    var w=el('div','the lich');w.appendChild(el('div','nhom',g));
+    var w=el('div','the lich');w.appendChild(el('div','nhom'+(/^ưu tiên/i.test(g)?' gap':''),g));
     ds.forEach(function(m){
       if(m.nhom!==g)return;var t=tichM[n+'|'+m.id],r=el('div','viec'+(t?' xong':'')),b=nut('tich',null,function(){tichMau(n,m.id)});
       b.setAttribute('role','checkbox');b.setAttribute('aria-checked',!!t);b.setAttribute('aria-label',m.viec);b.disabled=!suaDuoc(n)||n>D.homNay;
